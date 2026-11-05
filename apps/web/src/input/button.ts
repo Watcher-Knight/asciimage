@@ -1,0 +1,166 @@
+// oxfmt-ignore
+export type InputButton =
+    | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm'
+    | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' | 'v' | 'w' | 'x' | 'y' | 'z'
+    | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '0'
+    | '-' | '=' | '[' | ']' | ';' | '\'' | ',' | '.' | '/' | '\\' | '`'
+    | 'f1' | 'f2' | 'f3' | 'f4' | 'f5' | 'f6' | 'f7' | 'f8' | 'f9' | 'f10' | 'f11' | 'f12'
+    | 'lshift' | 'rshift' | 'lctrl' | 'rctrl' | 'lalt' | 'ralt' | 'space' | 'esc' | 'enter' | 'backspace' | 'insert' | 'del'
+    | 'up' | 'down' | 'left' | 'right';
+
+export function getInputButtonByKeyCode(code: string): InputButton | undefined {
+    switch (code) {
+        case 'KeyA':
+            return 'a';
+        case 'KeyB':
+            return 'b';
+        case 'KeyC':
+            return 'c';
+        case 'KeyD':
+            return 'd';
+        case 'KeyE':
+            return 'e';
+        case 'KeyF':
+            return 'f';
+        case 'KeyG':
+            return 'g';
+        case 'KeyH':
+            return 'h';
+        case 'KeyI':
+            return 'i';
+        case 'KeyJ':
+            return 'j';
+        case 'KeyK':
+            return 'k';
+        case 'KeyL':
+            return 'l';
+        case 'KeyM':
+            return 'm';
+        case 'KeyN':
+            return 'n';
+        case 'KeyO':
+            return 'o';
+        case 'KeyP':
+            return 'p';
+        case 'KeyQ':
+            return 'q';
+        case 'KeyR':
+            return 'r';
+        case 'KeyS':
+            return 's';
+        case 'KeyT':
+            return 't';
+        case 'KeyU':
+            return 'u';
+        case 'KeyV':
+            return 'v';
+        case 'KeyW':
+            return 'w';
+        case 'KeyX':
+            return 'x';
+        case 'KeyY':
+            return 'y';
+        case 'KeyZ':
+            return 'z';
+        case 'Digit1':
+            return '1';
+        case 'Digit2':
+            return '2';
+        case 'Digit3':
+            return '3';
+        case 'Digit4':
+            return '4';
+        case 'Digit5':
+            return '5';
+        case 'Digit6':
+            return '6';
+        case 'Digit7':
+            return '7';
+        case 'Digit8':
+            return '8';
+        case 'Digit9':
+            return '9';
+        case 'Digit0':
+            return '0';
+        case 'Minus':
+            return '-';
+        case 'Equal':
+            return '=';
+        case 'BracketLeft':
+            return '[';
+        case 'BracketRight':
+            return ']';
+        case 'Semicolon':
+            return ';';
+        case 'Quote':
+            return "'";
+        case 'Comma':
+            return ',';
+        case 'Period':
+            return '.';
+        case 'Slash':
+            return '/';
+        case 'Backslash':
+            return '\\';
+        case 'Backquote':
+            return '`';
+        case 'F1':
+            return 'f1';
+        case 'F2':
+            return 'f2';
+        case 'F3':
+            return 'f3';
+        case 'F4':
+            return 'f4';
+        case 'F5':
+            return 'f5';
+        case 'F6':
+            return 'f6';
+        case 'F7':
+            return 'f7';
+        case 'F8':
+            return 'f8';
+        case 'F9':
+            return 'f9';
+        case 'F10':
+            return 'f10';
+        case 'F11':
+            return 'f11';
+        case 'F12':
+            return 'f12';
+        case 'ShiftLeft':
+            return 'lshift';
+        case 'ShiftRight':
+            return 'rshift';
+        case 'ControlLeft':
+            return 'lctrl';
+        case 'ControlRight':
+            return 'rctrl';
+        case 'AltLeft':
+            return 'lalt';
+        case 'AltRight':
+            return 'ralt';
+        case 'Space':
+            return 'space';
+        case 'Escape':
+            return 'esc';
+        case 'Enter':
+            return 'enter';
+        case 'Backspace':
+            return 'backspace';
+        case 'Insert':
+            return 'insert';
+        case 'Delete':
+            return 'del';
+        case 'ArrowUp':
+            return 'up';
+        case 'ArrowDown':
+            return 'down';
+        case 'ArrowLeft':
+            return 'left';
+        case 'ArrowRight':
+            return 'right';
+        default:
+            return undefined;
+    }
+}
