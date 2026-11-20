@@ -25,6 +25,17 @@ export class Vector2 {
         return new Vector2(x, y);
     }
 
+    scale(scalar: number): Vector2 {
+        if (isNaN(scalar)) throw new Error('Scalar cannot be NaN');
+        return new Vector2(this.x * scalar, this.y * scalar);
+    }
+
+    round(): Vector2 {
+        const x = Math.round(this.x);
+        const y = Math.round(this.y);
+        return new Vector2(x, y);
+    }
+
     magnitude(): number {
         const sum = Math.pow(this.x, 2) * Math.pow(this.y, 2);
         return Math.sqrt(sum);
