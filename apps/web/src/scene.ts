@@ -17,19 +17,37 @@ export class Scene {
     }
 
     draw(area: Rect): ReadonlyGrid<ImagePointInfo> {
+        area = new Rect(
+            area.start.round(),
+            new Vector2(Math.floor(area.size.x * 2) / 2, Math.floor(area.size.y)),
+        );
         const matrix = new Grid<ImagePointInfo>();
         for (const obj of this.objects) {
-            const viewSize = new Vector2(obj.image.matrix.width, obj.image.matrix.height);
-            const viewRect = new Rect(obj.position.round(), viewSize);
-            if (!area.overlaps(viewRect)) continue;
+            if (!inView(obj, area)) continue;
             for (const { value: info, point: index } of obj.image.matrix.vLoop()) {
                 if (!info || info.char === ' ') continue;
-                const v2 = new Vector2(index.x, index.y);
-                const scenePoint = v2.add(obj.position.round());
+                const v2 = new Vector2(index.x / 2, index.y);
+                const roundedPosition = roundPointForView(obj.position);
+                const scenePoint = v2.add(roundedPosition);
                 if (!area.contains(scenePoint)) continue;
-                matrix.set(scenePoint, info);
+                const matrixPoint = {
+                    x: (scenePoint.x - area.left) * 2,
+                    y: scenePoint.y - area.bottom,
+                };
+                matrix.set(matrixPoint, info);
             }
         }
         return matrix;
     }
+}
+
+function inView(obj: GameObject, area: Rect): boolean {
+    const viewRect = new Rect(obj.position.round(), obj.image.size());
+    return area.overlaps(viewRect);
+}
+
+function roundPointForView(position: Vector2): Vector2 {
+    const x = Math.round(position.x * 2) / 2;
+    const y = Math.round(position.y);
+    return new Vector2(x, y);
 }

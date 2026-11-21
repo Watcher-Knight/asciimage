@@ -11,14 +11,19 @@ const sceneElement = document.createElement('div');
 sceneElement.id = 'scene';
 appElement?.appendChild(sceneElement);
 
-const size = new Vector2(16, 16);
+const size = new Vector2(16.5, 16);
 const renderer = new Renderer(sceneElement, size);
 const scene = new Scene();
 const obj = {
-    position: new Vector2(0, 0),
-    image: new GameImage('123\n456\n789', []),
+    position: new Vector2(0.5, 0),
+    image: new GameImage('1234\n5678', []),
+} satisfies GameObject;
+const obj2 = {
+    position: new Vector2(10, 10),
+    image: new GameImage('0000\n0  0\n0000', []),
 } satisfies GameObject;
 scene.addObject(obj);
+scene.addObject(obj2);
 const matrix = scene.draw(new Rect(Vector2.zero, size));
 renderer.draw(matrix);
 

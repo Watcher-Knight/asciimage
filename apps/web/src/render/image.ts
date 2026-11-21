@@ -3,6 +3,11 @@ import type { ImageAttribute, ImagePointInfo, ImageStyle } from './type';
 
 export class GameImage {
     readonly matrix: ReadonlyGrid<ImagePointInfo>;
+
+    size(): Vector2 {
+        return new Vector2(this.matrix.width / 2, this.matrix.height);
+    }
+
     constructor(text: string, attributes: ImageAttribute[]) {
         let y = 0;
         let x = 0;

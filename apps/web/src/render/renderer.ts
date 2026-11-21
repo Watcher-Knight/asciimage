@@ -1,4 +1,4 @@
-import type { ReadonlyGrid, Vector2 } from 'util';
+import { Vector2, type ReadonlyGrid } from 'util';
 import type { ImagePointInfo } from './type';
 
 const SPACE = '\u00A0';
@@ -8,19 +8,19 @@ const CLASS_ITALIC = 'i';
 
 export class Renderer {
     private elements: HTMLSpanElement[][] = [];
-    constructor(
-        readonly element: HTMLElement,
-        readonly size: Vector2,
-    ) {
+    readonly size: Vector2;
+    constructor(element: HTMLElement, size: Vector2) {
+        this.size = new Vector2(Math.floor(size.x * 2) / 2, Math.floor(size.y));
+
         element.append(this.getEdge(), document.createElement('br'));
-        for (let y = 0; y < size.y; y++) {
+        for (let y = 0; y < this.size.y; y++) {
             this.elements.push([]);
-            element.append('| ');
-            for (let x = 0; x < size.x; x++) {
+            element.append('|');
+            for (let x = 0; x < this.size.x * 2; x++) {
                 const span = document.createElement('span');
                 span.textContent = SPACE;
                 this.elements[y].push(span);
-                element.append(span, SPACE);
+                element.append(span);
             }
             element.append('|', document.createElement('br'));
         }
@@ -29,7 +29,7 @@ export class Renderer {
 
     draw(matrix: ReadonlyGrid<ImagePointInfo>): void {
         for (let y = 0; y < this.size.y; y++)
-            for (let x = 0; x < this.size.x; x++) {
+            for (let x = 0; x < this.size.x * 2; x++) {
                 const info = matrix.get({ x, y });
                 const mirroredY = this.size.y - y - 1;
                 if (!info) this.resetPoint(x, mirroredY);
@@ -52,7 +52,7 @@ export class Renderer {
 
     private getEdge(): string {
         let result = 'O';
-        for (let i = 0; i < this.size.x * 2 + 1; i++) result += '-';
+        for (let i = 0; i < this.size.x * 2; i++) result += '-';
         result += 'O';
         return result;
     }
