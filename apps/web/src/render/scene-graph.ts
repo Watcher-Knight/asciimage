@@ -1,33 +1,28 @@
 import { Grid, type ReadonlyGrid, Rect, Vector2 } from 'util';
-import type { GameObject } from './object/type';
-import type { ImagePointInfo } from './render/type';
+import type { ImageBody } from './body';
+import type { ImagePointInfo } from './type';
 
-export class Scene {
-    readonly objects = new Set<GameObject>();
-    addObject(obj: GameObject): void {
-        this.objects.add(obj);
+export class SceneGraph {
+    private readonly imageBodies = new Set<ImageBody>();
+    addImageBody(body: ImageBody): void {
+        this.imageBodies.add(body);
     }
-    removeObject(obj: GameObject): void {
-        obj.destroy?.();
-        this.objects.delete(obj);
-    }
-
-    step(delta: number): void {
-        for (const obj of this.objects) obj.step?.(delta);
+    removeImageBody(body: ImageBody): void {
+        this.imageBodies.delete(body);
     }
 
-    draw(area: Rect): ReadonlyGrid<ImagePointInfo> {
+    draw(area: Rect, alpha: number): ReadonlyGrid<ImagePointInfo> {
         area = new Rect(
             area.start.round(),
             new Vector2(Math.floor(area.size.x * 2) / 2, Math.floor(area.size.y)),
         );
         const matrix = new Grid<ImagePointInfo>();
-        for (const obj of this.objects) {
-            if (!inView(obj, area)) continue;
-            for (const { value: info, point: index } of obj.image.matrix.vLoop()) {
+        for (const body of this.imageBodies) {
+            if (!inView(body, area, alpha)) continue;
+            for (const { value: info, point: index } of body.image.matrix.vLoop()) {
                 if (!info || info.char === ' ') continue;
                 const v2 = new Vector2(index.x / 2, index.y);
-                const roundedPosition = roundPointForView(obj.position);
+                const roundedPosition = roundPointForView(body.visualPosition(alpha));
                 const scenePoint = v2.add(roundedPosition);
                 if (!area.contains(scenePoint)) continue;
                 const matrixPoint = {
@@ -41,8 +36,8 @@ export class Scene {
     }
 }
 
-function inView(obj: GameObject, area: Rect): boolean {
-    const viewRect = new Rect(obj.position.round(), obj.image.size());
+function inView(body: ImageBody, area: Rect, alpha: number): boolean {
+    const viewRect = new Rect(body.visualPosition(alpha).round(), body.image.size());
     return area.overlaps(viewRect);
 }
 
