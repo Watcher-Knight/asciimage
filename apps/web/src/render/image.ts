@@ -8,7 +8,7 @@ export class GameImage {
         return new Vector2(this.matrix.width / 2, this.matrix.height);
     }
 
-    constructor(text: string, attributes: ImageAttribute[]) {
+    constructor(text: string, attributes: ImageAttribute[] = []) {
         let y = 0;
         let x = 0;
 

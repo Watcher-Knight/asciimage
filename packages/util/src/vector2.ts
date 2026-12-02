@@ -1,3 +1,10 @@
+export interface Vector2ToStringOptions {
+    parenthesized?: boolean;
+    spaced?: boolean;
+    fixedPrecision?: boolean;
+    decimalPrecision?: number;
+}
+
 export class Vector2 {
     constructor(
         readonly x: number = 0,
@@ -39,5 +46,24 @@ export class Vector2 {
     magnitude(): number {
         const sum = Math.pow(this.x, 2) * Math.pow(this.y, 2);
         return Math.sqrt(sum);
+    }
+
+    toString(options: Vector2ToStringOptions = {}): string {
+        const parenthesized = options.parenthesized ?? true;
+        const spaced = options.spaced ?? true;
+        const fixedPrecision = options.fixedPrecision ?? true;
+        const decimalPrecision = (options.decimalPrecision ?? fixedPrecision) ? 2 : 18;
+        let result = '';
+        if (parenthesized) result += '(';
+        result += fixedPrecision
+            ? this.x.toFixed(decimalPrecision)
+            : parseFloat(this.x.toFixed(decimalPrecision));
+        result += ',';
+        if (spaced) result += ' ';
+        result += fixedPrecision
+            ? this.y.toFixed(decimalPrecision)
+            : parseFloat(this.y.toFixed(decimalPrecision));
+        if (parenthesized) result += ')';
+        return result;
     }
 }

@@ -51,6 +51,7 @@ export class Timer {
         requestAnimationFrame(this.update.bind(this));
         const frameTime = Math.min(now - this.lastFrameTime, MAX_FRAME_TIME);
         this.accumulator += frameTime;
+        this.lastFrameTime = now;
     }
 
     private updateSteps(now: number): void {

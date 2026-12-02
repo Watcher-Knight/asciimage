@@ -1,12 +1,17 @@
 import { Vector2 } from 'util';
 
 export class PhysicsBody {
-    velocity: Vector2 = Vector2.zero;
-    force: Vector2 = Vector2.zero;
-    size: Vector2 = new Vector2(1, 1);
+    position = Vector2.zero;
+    velocity = Vector2.zero;
+    acceleration = Vector2.zero;
 
-    step(_delta: number): void {
-        // const deltaScaledForce = this.force.scale(delta);
-        this.velocity = this.velocity.add(this.force);
+    step(delta: number): void {
+        this.position = this.position.add(this.velocity.scale(delta));
+        this.velocity = this.velocity.add(this.acceleration.scale(delta));
+    }
+
+    stop(): void {
+        this.acceleration = Vector2.zero;
+        this.velocity = Vector2.zero;
     }
 }

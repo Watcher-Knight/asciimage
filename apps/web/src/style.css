@@ -1,5 +1,6 @@
 body {
     background-color: rgb(43, 44, 56);
+    color: rgb(246, 253, 253);
 }
 
 #app {
@@ -7,7 +8,6 @@ body {
     display: grid;
     place-items: center;
     min-height: 100vh;
-    color: rgb(246, 253, 253);
 }
 
 .b {
@@ -20,4 +20,11 @@ body {
 
 .u {
     text-decoration: underline;
+}
+
+#debug {
+    font-family: monospace;
+    position: absolute;
+    bottom: 0;
+    left: 0;
 }
